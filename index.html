@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сюрприз для тебя!</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <audio id="bg-music" src="music.mp3" preload="auto"></audio>
+
+    <div class="container" id="gift-screen">
+        <div class="gift-box">
+            <img src="gift.png" alt="Подарок" class="gift-img">
+        </div> 
+        <h1 class="pink-text main-title">
+            <span class="sub-title">У меня есть подарок...</span>
+            <span class="accent-title">Специально для тебя! ✨</span>
+        </h1>
+        <button id="gift-button">Нажми на подарок</button>
+    </div>
+
+    <div class="container hidden" id="congrats-screen" style="display: none;">
+        <img src="congrats.jpg" alt="Поздравление" class="congrats-img">
+        <h2 class="pink-text">С праздником! 🎉</h2>
+    </div>
+
+    <div class="container hidden" id="final-screen" style="display: none;">
+        <img src="congrats2.jpg" alt="Моё пожелание" class="congrats-img">
+        
+        <div class="animated-text-block">
+            <h2 class="pink-text smooth-appear-1">Сегодня ты самый красивый цветочек, как и всегда! ✨</h2>
+            <p class="wish-text smooth-appear-2">
+                Желаю всего самого наилучшего, чтобы все твои мечты сбывались и ты всегда была счастлива.
+            </p>
+            <p class="wish-text smooth-appear-3">
+                Я люблю тебя! 💖
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const button = document.getElementById('gift-button');
+        const giftScreen = document.getElementById('gift-screen');
+        const congratsScreen = document.getElementById('congrats-screen');
+        const finalScreen = document.getElementById('final-screen');
+        const music = document.getElementById('bg-music');
+        const body = document.body;
+        
+        let storyTimer;
+
+        button.addEventListener('click', () => {
+            music.play().catch(error => console.log("Ошибка музыки: ", error));
+
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+            }
+
+            giftScreen.style.display = 'none';
+            congratsScreen.style.display = 'block';
+            congratsScreen.classList.remove('hidden');
+
+            storyTimer = setTimeout(() => {
+                congratsScreen.style.display = 'none';
+                body.classList.add('change-bg'); 
+                
+                finalScreen.style.display = 'block';
+                finalScreen.classList.remove('hidden');
+                
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 100, spread: 70 });
+                }
+            }, 5000); 
+        });
+
+        music.addEventListener('ended', () => {
+            music.currentTime = 0; 
+            clearTimeout(storyTimer); 
+            
+            body.classList.remove('change-bg'); 
+            congratsScreen.style.display = 'none';
+            congratsScreen.classList.add('hidden');
+            finalScreen.style.display = 'none';
+            finalScreen.classList.add('hidden');
+            
+            giftScreen.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
